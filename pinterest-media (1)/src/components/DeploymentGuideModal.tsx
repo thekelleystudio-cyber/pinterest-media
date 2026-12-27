@@ -139,7 +139,7 @@ export default async (req: Request) => {
   const cleanName = filename.replace(/[^a-zA-Z0-9_.-]/g, '_');
   const uniqueIndex = Date.now().toString(36);
   const netlifyHost = process.env.NETLIFY_APP_URL || 'https://your-netlify-app.netlify.app';
-  const publicUrl = \`\${netlifyHost}/api/blobs/\${cleanName}?v=\${uniqueIndex}\`;
+  const publicUrl = \`\${netlifyHost}/api/blobs/\${cleanName}\`;
 
   return new Response(JSON.stringify({
     uploadUrl: \`/api/upload/file?filename=\${encodeURIComponent(cleanName)}&version=\${uniqueIndex}\`,
@@ -315,7 +315,7 @@ export default async (req: Request) => {
                   <p className="font-normal text-slate-400 mt-1 ml-5">
                     Direct public blob asset URLs are generated as: <br />
                     <code className="text-emerald-400 font-mono bg-slate-950 px-2 py-1 rounded inline-block mt-1">
-                      https://your-netlify-app.netlify.app/.netlify/blobs/pinterest-staging/[filename].png?v=[unique_index]
+                      https://your-netlify-app.netlify.app/api/blobs/[filename].jpg
                     </code>
                   </p>
                 </li>

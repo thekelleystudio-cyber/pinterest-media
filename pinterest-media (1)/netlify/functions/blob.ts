@@ -40,7 +40,7 @@ export default async function handler(request: Request) {
         const headers: Record<string, string> = {
           ...corsHeaders,
           "Content-Type": contentType,
-          "Cache-Control": "public, max-age=31536000, immutable",
+          "Cache-Control": "public, max-age=3600",
         };
 
         if (isDownload) {

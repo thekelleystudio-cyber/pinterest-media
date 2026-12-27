@@ -26,10 +26,10 @@ function getNetlifyBaseUrl(env: Env): string {
   return "https://your-netlify-app.netlify.app";
 }
 
-function generatePublicBlobUrl(filename: string, uniqueIndex: string | number, env: Env): string {
+function generatePublicBlobUrl(filename: string, _uniqueIndex: string | number, env: Env): string {
   const baseUrl = getNetlifyBaseUrl(env);
   const cleanName = filename.replace(/^\/+/, "");
-  return `${baseUrl}/.netlify/blobs/${STORE_NAME}/${cleanName}?v=${uniqueIndex}`;
+  return `${baseUrl}/.netlify/blobs/${STORE_NAME}/${cleanName}`;
 }
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {

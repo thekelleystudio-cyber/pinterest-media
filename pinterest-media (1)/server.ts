@@ -98,18 +98,14 @@ function generateUniqueVersionIndex(): string {
 }
 
 /**
- * URL Output Format Requirement:
- * https://your-netlify-app.netlify.app/api/blobs/[filename].png?v=[unique_index]
- * Automatically appends a unique ?v= index to the end of every file URL.
+ * URL Output Format:
+ * https://your-netlify-app.netlify.app/api/blobs/[filename].jpg (or .png, etc.)
+ * Returns a clean direct URL ending in the file's extension.
  */
-function generatePublicBlobUrl(filename: string, uniqueIndex?: string | number): string {
+function generatePublicBlobUrl(filename: string, _uniqueIndex?: string | number): string {
   const baseUrl = getNetlifyBaseUrl();
   const cleanName = filename.replace(/^\/+/, "");
-  const index =
-    uniqueIndex !== undefined && uniqueIndex !== null && String(uniqueIndex).length > 0
-      ? String(uniqueIndex)
-      : generateUniqueVersionIndex();
-  return `${baseUrl}/api/blobs/${cleanName}?v=${index}`;
+  return `${baseUrl}/api/blobs/${cleanName}`;
 }
 
 function getContentType(filename: string): string {
@@ -279,7 +275,7 @@ app.get(["/api/blobs/:filename", "/api/blobs/raw/:filename", "/api/blob/:filenam
       const blobStream = await store.get(filename, { type: "stream" });
       if (blobStream) {
         res.setHeader("Content-Type", getContentType(filename));
-        res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+        res.setHeader("Cache-Control", "public, max-age=3600");
         return (blobStream as any).pipe(res);
       }
     } catch {
@@ -291,7 +287,7 @@ app.get(["/api/blobs/:filename", "/api/blobs/raw/:filename", "/api/blob/:filenam
   if (item) {
     if (item.data && Buffer.isBuffer(item.data)) {
       res.setHeader("Content-Type", item.contentType || getContentType(filename));
-      res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+      res.setHeader("Cache-Control", "public, max-age=3600");
       return res.send(item.data);
     }
     if (item.contentType?.includes("video")) {

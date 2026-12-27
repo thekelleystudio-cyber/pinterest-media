@@ -526,7 +526,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
               <span className="text-slate-900 underline decoration-2 underline-offset-2">browse files</span>
             </p>
             <p className="text-xs text-slate-800 font-medium mt-1">
-              Name each batch below so every group gets its own dedicated <span className="font-mono text-rose-800 font-bold">WIPE / PURGE</span> control and <span className="font-mono text-slate-900 font-bold">?v=[unique_index]</span> URLs
+              Name each batch below so every group gets its own dedicated <span className="font-mono text-rose-800 font-bold">WIPE / PURGE</span> control and clean <span className="font-mono text-slate-900 font-bold">.jpg / .png</span> URLs
             </p>
           </div>
 
@@ -839,7 +839,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
                   </h4>
                 </div>
                 <p className="text-[11px] text-teal-200 mt-0.5">
-                  Direct Netlify Blob URLs generated with Pinterest scraper cache-busting index.
+                  Direct Netlify Blob URLs ending with each file&apos;s original extension.
                 </p>
               </div>
 

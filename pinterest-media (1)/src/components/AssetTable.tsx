@@ -570,7 +570,7 @@ export const AssetTable: React.FC<AssetTableProps> = ({
                           <th className="py-2.5 px-4 w-14">Preview</th>
                           <th className="py-2.5 px-4">Filename</th>
                           <th className="py-2.5 px-4">Size / Format</th>
-                          <th className="py-2.5 px-4">Direct Public Netlify Blob URL (with ?v= index)</th>
+                          <th className="py-2.5 px-4">Direct Public Netlify Blob URL</th>
                           <th className="py-2.5 px-4">Modified</th>
                           <th className="py-2.5 px-4 text-right">Actions &amp; Download</th>
                         </tr>
@@ -583,9 +583,7 @@ export const AssetTable: React.FC<AssetTableProps> = ({
                             item.filename.endsWith('.mp4') ||
                             item.filename.endsWith('.mov');
 
-                          const urlParts = item.url.split('?v=');
-                          const baseUrlPart = urlParts[0];
-                          const versionPart = urlParts[1] ? `?v=${urlParts[1]}` : '';
+                          const cleanUrl = item.url.split('?')[0];
 
                           return (
                             <tr key={item.key} className="hover:bg-teal-50/30 transition-colors group">
@@ -638,13 +636,8 @@ export const AssetTable: React.FC<AssetTableProps> = ({
                               {/* Direct Public Netlify Blob URL */}
                               <td className="py-2.5 px-4 min-w-[300px] max-w-[440px]">
                                 <div className="flex items-center gap-2 bg-slate-50 hover:bg-white border border-slate-200/90 rounded-xl px-2.5 py-1.5 font-mono text-[11px] transition-colors shadow-2xs">
-                                  <div className="truncate flex-1 text-slate-700" title={item.url}>
-                                    <span>{baseUrlPart}</span>
-                                    {versionPart && (
-                                      <span className="text-teal-700 font-bold bg-teal-50 px-1 rounded ml-0.5">
-                                        {versionPart}
-                                      </span>
-                                    )}
+                                  <div className="truncate flex-1 text-slate-700" title={cleanUrl}>
+                                    <span>{cleanUrl}</span>
                                   </div>
                                   <button
                                     onClick={() => handleCopySingle(item.url, item.key)}
