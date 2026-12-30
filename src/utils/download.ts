@@ -91,6 +91,55 @@ function triggerDownload(href: string, filename: string) {
 }
 
 /**
+ * Fires background fetch() requests with bounded concurrency to warm the CDN edge cache
+ * for up to hundreds of exported Pin URLs without blocking the UI or download.
+ */
+export function warmBlobUrlsInBackground(
+  urls: string[],
+  concurrency: number = 6
+): void {
+  const seen = new Set<string>();
+  const targets: string[] = [];
+
+  for (const rawUrl of urls) {
+    if (!rawUrl) continue;
+    let target = rawUrl;
+    try {
+      const parsed = new URL(rawUrl, window.location.origin);
+      if (parsed.pathname.startsWith('/api/blobs/')) {
+        target = parsed.pathname;
+      }
+    } catch {
+      // keep rawUrl if not parseable
+    }
+
+    if (!seen.has(target)) {
+      seen.add(target);
+      targets.push(target);
+    }
+  }
+
+  if (targets.length === 0) return;
+
+  let nextIndex = 0;
+  const runWorker = async () => {
+    while (nextIndex < targets.length) {
+      const urlToWarm = targets[nextIndex++];
+      try {
+        await fetch(urlToWarm, { method: 'GET', cache: 'default' });
+      } catch {
+        // Ignore background warm-up errors so CSV export is unaffected
+      }
+    }
+  };
+
+  const workerCount = Math.min(concurrency, targets.length);
+  for (let i = 0; i < workerCount; i++) {
+    void runWorker();
+  }
+}
+
+/**
  * Downloads a list of URLs as a .txt or .csv file
  */
 export function exportUrlsList(
@@ -109,6 +158,9 @@ export function exportUrlsList(
     filename += '.txt';
     mimeType = 'text/plain;charset=utf-8';
   } else {
+    // Warm CDN edge cache for all exported Pin URLs right when Export CSV is clicked
+    warmBlobUrlsInBackground(items.map((i) => i.url));
+
     // CSV format
     const header = 'Filename,Direct Netlify Blob URL,Size (bytes),Last Modified\n';
     const rows = items.map(
