@@ -1,0 +1,92 @@
+[build]
+  publish = "dist"
+  command = "npm run build"
+  functions = "netlify/functions"
+
+# Environment configuration
+[build.environment]
+  NODE_VERSION = "20"
+
+# Route /api/upload to Netlify Function
+[[redirects]]
+  from = "/api/upload/file"
+  to = "/.netlify/functions/upload"
+  status = 200
+
+[[redirects]]
+  from = "/api/upload"
+  to = "/.netlify/functions/upload"
+  status = 200
+
+# Route /api/list to Netlify Function
+[[redirects]]
+  from = "/api/list"
+  to = "/.netlify/functions/list"
+  status = 200
+
+# Route /api/delete to Netlify Function
+[[redirects]]
+  from = "/api/delete"
+  to = "/.netlify/functions/delete"
+  status = 200
+
+# Route /api/wipe-folder to Netlify Function
+[[redirects]]
+  from = "/api/wipe-folder"
+  to = "/.netlify/functions/wipe-folder"
+  status = 200
+
+# Route /api/status to Netlify Function
+[[redirects]]
+  from = "/api/status"
+  to = "/.netlify/functions/status"
+  status = 200
+
+# Route /api/download to Netlify Function
+[[redirects]]
+  from = "/api/download"
+  to = "/.netlify/functions/blob"
+  status = 200
+
+# Route /api/blobs/* to Netlify Functions
+[[redirects]]
+  from = "/api/blobs/status"
+  to = "/.netlify/functions/status"
+  status = 200
+
+[[redirects]]
+  from = "/api/blobs/list"
+  to = "/.netlify/functions/list"
+  status = 200
+
+[[redirects]]
+  from = "/api/blobs/download"
+  to = "/.netlify/functions/blob"
+  status = 200
+
+[[redirects]]
+  from = "/api/blobs/*"
+  to = "/.netlify/functions/blob"
+  status = 200
+
+# Route /pin and /p routes to Netlify Function for social media Open Graph scrapers
+[[redirects]]
+  from = "/pin/*"
+  to = "/.netlify/functions/pin"
+  status = 200
+
+[[redirects]]
+  from = "/pin"
+  to = "/.netlify/functions/pin"
+  status = 200
+
+[[redirects]]
+  from = "/p/*"
+  to = "/.netlify/functions/pin"
+  status = 200
+
+# Single Page Application fallback for React router / frontend routing
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

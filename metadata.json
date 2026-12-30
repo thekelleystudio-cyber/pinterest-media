@@ -1,0 +1,8 @@
+{
+  "name": "Remix Pinterest Batch Processing  NETLIFY Asset Manager ORIGINAL",
+  "description": "Directory-based asset management dashboard with bulk uploader, presigned URLs, clipboard tools, and folder wipe for Netlify.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
