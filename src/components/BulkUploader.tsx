@@ -273,7 +273,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
             // Warm Netlify CDN edge cache immediately in the background
             if (fileKey) {
               const cleanKey = fileKey.replace(/^\/+/, '');
-              fetch(`/api/blobs/${cleanKey}`, { method: 'GET', cache: 'default' }).catch(() => {});
+              fetch(`/pins/${cleanKey}`, { method: 'GET', cache: 'default' }).catch(() => {});
             }
             resolve(true);
           } else {

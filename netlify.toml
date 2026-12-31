@@ -69,6 +69,12 @@
   to = "/.netlify/functions/blob"
   status = 200
 
+# Transparently rewrite /pins/* to /api/blobs/:splat
+[[redirects]]
+  from = "/pins/*"
+  to = "/api/blobs/:splat"
+  status = 200
+
 # Route /pin and /p routes to Netlify Function for social media Open Graph scrapers
 [[redirects]]
   from = "/pin/*"

@@ -133,7 +133,7 @@ export function getBaseUrl(request: Request): string {
 export function generatePublicBlobUrl(filename: string, _uniqueIndex: string | number, request: Request): string {
   const baseUrl = getBaseUrl(request);
   const cleanName = filename.replace(/^\/+/, "");
-  return `${baseUrl}/api/blobs/${cleanName}`;
+  return `${baseUrl}/pins/${cleanName}`;
 }
 
 export async function mapWithConcurrency<T, R>(

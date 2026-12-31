@@ -90,6 +90,10 @@ function triggerDownload(href: string, filename: string) {
   document.body.removeChild(link);
 }
 
+function normalizePinUrl(rawUrl: string): string {
+  return rawUrl.replace(/\/api\/blobs\/(raw\/)?/, '/pins/');
+}
+
 /**
  * Fires background fetch() requests with bounded concurrency to warm the CDN edge cache
  * for up to hundreds of exported Pin URLs without blocking the UI or download.
@@ -103,14 +107,14 @@ export function warmBlobUrlsInBackground(
 
   for (const rawUrl of urls) {
     if (!rawUrl) continue;
-    let target = rawUrl;
+    let target = normalizePinUrl(rawUrl);
     try {
-      const parsed = new URL(rawUrl, window.location.origin);
-      if (parsed.pathname.startsWith('/api/blobs/')) {
+      const parsed = new URL(target, window.location.origin);
+      if (parsed.pathname.startsWith('/pins/')) {
         target = parsed.pathname;
       }
     } catch {
-      // keep rawUrl if not parseable
+      // keep normalized URL if not parseable
     }
 
     if (!seen.has(target)) {
@@ -149,21 +153,26 @@ export function exportUrlsList(
 ) {
   if (items.length === 0) return;
 
+  const normalizedItems = items.map((i) => ({
+    ...i,
+    url: normalizePinUrl(i.url),
+  }));
+
   let content = '';
   let filename = `urls-${folderName}-${Date.now()}`;
   let mimeType = 'text/plain;charset=utf-8';
 
   if (format === 'txt') {
-    content = items.map((i) => i.url).join('\n');
+    content = normalizedItems.map((i) => i.url).join('\n');
     filename += '.txt';
     mimeType = 'text/plain;charset=utf-8';
   } else {
     // Warm CDN edge cache for all exported Pin URLs right when Export CSV is clicked
-    warmBlobUrlsInBackground(items.map((i) => i.url));
+    warmBlobUrlsInBackground(normalizedItems.map((i) => i.url));
 
     // CSV format
     const header = 'Filename,Direct Netlify Blob URL,Size (bytes),Last Modified\n';
-    const rows = items.map(
+    const rows = normalizedItems.map(
       (i) =>
         `"${i.filename.replace(/"/g, '""')}","${i.url.replace(/"/g, '""')}",${i.size || 0},"${i.lastModified || new Date().toISOString()}"`
     );

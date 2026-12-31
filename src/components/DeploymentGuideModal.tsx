@@ -94,6 +94,12 @@ export const DeploymentGuideModal: React.FC<DeploymentGuideModalProps> = ({ isOp
   to = "/.netlify/functions/blob"
   status = 200
 
+# Transparently rewrite /pins/* to /api/blobs/:splat
+[[redirects]]
+  from = "/pins/*"
+  to = "/api/blobs/:splat"
+  status = 200
+
 # Route /pin and /p to Serverless Function for Social Media Open Graph Scrapers
 [[redirects]]
   from = "/pin/*"
@@ -139,7 +145,7 @@ export default async (req: Request) => {
   const cleanName = filename.replace(/[^a-zA-Z0-9_.-]/g, '_');
   const uniqueIndex = Date.now().toString(36);
   const netlifyHost = process.env.NETLIFY_APP_URL || 'https://your-netlify-app.netlify.app';
-  const publicUrl = \`\${netlifyHost}/api/blobs/\${cleanName}\`;
+  const publicUrl = \`\${netlifyHost}/pins/\${cleanName}\`;
 
   return new Response(JSON.stringify({
     uploadUrl: \`/api/upload/file?filename=\${encodeURIComponent(cleanName)}&version=\${uniqueIndex}\`,
@@ -315,7 +321,7 @@ export default async (req: Request) => {
                   <p className="font-normal text-slate-400 mt-1 ml-5">
                     Direct public blob asset URLs are generated as: <br />
                     <code className="text-emerald-400 font-mono bg-slate-950 px-2 py-1 rounded inline-block mt-1">
-                      https://your-netlify-app.netlify.app/api/blobs/[filename].jpg
+                      https://your-netlify-app.netlify.app/pins/[filename].jpg
                     </code>
                   </p>
                 </li>

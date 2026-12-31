@@ -100,13 +100,13 @@ function generateUniqueVersionIndex(): string {
 
 /**
  * URL Output Format:
- * https://your-netlify-app.netlify.app/api/blobs/[filename].jpg (or .png, etc.)
- * Returns a clean direct URL ending in the file's extension.
+ * https://your-netlify-app.netlify.app/pins/[filename].jpg (or .png, etc.)
+ * Returns a clean direct URL served via /pins/* -> /api/blobs/:splat rewrite.
  */
 function generatePublicBlobUrl(filename: string, _uniqueIndex?: string | number): string {
   const baseUrl = getNetlifyBaseUrl();
   const cleanName = filename.replace(/^\/+/, "");
-  return `${baseUrl}/api/blobs/${cleanName}`;
+  return `${baseUrl}/pins/${cleanName}`;
 }
 
 function getContentType(filename: string): string {
@@ -266,8 +266,8 @@ function cleanFilename(rawFilename: string, rawContentType?: string): string {
 // API ROUTES
 // ==========================================
 
-// Serve direct Netlify blob requests via safe /api/blobs/:filename route
-app.get(["/api/blobs/:filename", "/api/blobs/raw/:filename", "/api/blob/:filename", "/.netlify/blobs/pinterest-staging/:filename"], async (req, res) => {
+// Serve direct Netlify blob requests via /pins/:filename (and /api/blobs/:filename)
+app.get(["/pins/:filename", "/api/blobs/:filename", "/api/blobs/raw/:filename", "/api/blob/:filename", "/.netlify/blobs/pinterest-staging/:filename"], async (req, res) => {
   const filename = req.params.filename;
   const store = getNetlifyBlobStore();
 
