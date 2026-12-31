@@ -1,0 +1,2 @@
+# Transparently rewrite /pins/* to /api/blobs/:splat (fallback)
+/pins/*  /api/blobs/:splat  200
