@@ -29,7 +29,7 @@ function getNetlifyBaseUrl(env: Env): string {
 function generatePublicBlobUrl(filename: string, _uniqueIndex: string | number, env: Env): string {
   const baseUrl = getNetlifyBaseUrl(env);
   const cleanName = filename.replace(/^\/+/, "");
-  return `${baseUrl}/.netlify/blobs/${STORE_NAME}/${cleanName}`;
+  return `${baseUrl}/pins/${cleanName}`;
 }
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
